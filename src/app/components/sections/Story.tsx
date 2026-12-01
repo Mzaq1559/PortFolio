@@ -23,68 +23,72 @@ interface Milestone {
 
 const milestones: Milestone[] = [
   {
-    period: 'Middle School',
+    period: 'Matric',
     title: 'Cadet College Jhelum',
-    description: 'Completed middle school at Cadet College Jhelum with an overall score of 1052 out of 1100.',
-    tag: 'Academic',
+    description: 'Completed matriculation with 1,052 out of 1,100 marks, building the academic foundation that led me toward computer science.',
+    tag: 'Education',
     icon: BookOpen
   },
   {
+    period: 'Intermediate',
     title: 'Fazaia Degree College, Risalpur',
-    description: 'Completed high school at Fazaia Degree College, Risalpur with an overall score of 914 out of 1100.',
-    tag: 'Academic',
+    description: 'Completed FSc with 914 out of 1,100 marks before pursuing an undergraduate degree in computing.',
+    tag: 'Education',
     icon: GraduationCap
   },
   {
-    period: 'Current',
+    period: '2024 – Present',
     title: 'BS Computer Science, UET Taxila',
-    description: 'Studying Computer Science at UET Taxila with a CGPA of 3.6 out of 4. Focused on programming, data structures, and software development.',
-    tag: 'Academic',
+    description: 'Currently in the 5th semester with a 3.60/4.00 CGPA. Building a strong foundation in programming, data structures, algorithms, databases, and software engineering.',
+    tag: 'Education',
     icon: GraduationCap
+  },
+  {
+    period: '2025 – Present',
+    title: 'From coursework to independent projects',
+    description: 'Expanded beyond university assignments into full-stack applications, data science workflows, cloud deployments, and computer-vision systems. The portfolio currently showcases 15 distinct projects.',
+    tag: '15 Projects',
+    icon: Layers
+  },
+  {
+    period: '2026',
+    title: 'MediBook AI — Alibaba Cloud AI Hackathon Pakistan',
+    description: 'Led a four-person team to build an AI-powered clinic receptionist with symptom triage and appointment booking. Reached the National Grand Finale as one of 300 finalist projects, selected from more than 16,000 nationwide applications.',
+    tag: 'National Finalist',
+    icon: Trophy
+  },
+  {
+    period: '2026',
+    title: 'RippleNet AI — AI for Climate Youth Hackathon',
+    description: 'Collaborated on a climate-resilience and flood-response platform, contributing to its multi-agent workflow and role-based experience during an intensive hackathon build.',
+    tag: 'Hackathon',
+    icon: HandHeart
+  },
+  {
+    period: '2026',
+    title: 'AutoSolver — Meituan International AI Hackathon',
+    description: 'Built an AI-assisted delivery dispatch optimization system, combining a map-based React interface with a FastAPI backend for courier-task assignment.',
+    tag: 'Hackathon',
+    icon: Network
   },
   {
     period: 'Ongoing',
-    title: 'Self-directed AI/ML learning',
-    description: "Following Andrej Karpathy's neural network series and Hugging Face courses, and building a RAG (retrieval-augmented generation) pipeline as a hands-on project.",
+    title: 'AI, Machine Learning & Computer Vision',
+    description: 'Developing practical skills in computer vision, video analytics, machine learning, RAG systems, and agentic applications while strengthening the underlying mathematics and software engineering fundamentals.',
     tag: 'Learning',
     icon: BrainCircuit
   },
   {
     period: 'Ongoing',
-    title: 'Competitive programming and DSA',
-    description: 'Regular LeetCode practice on data structures and algorithms.',
+    title: 'Data Structures & Problem Solving',
+    description: 'Continuing to study core data structures and algorithms, practice problem solving, and improve the ability to reason about correctness and complexity.',
     tag: 'Learning',
     icon: Code2
   },
   {
-    title: 'Alibaba Cloud AI Hackathon Pakistan 2026',
-    description: 'Built MediBook AI, an AI virtual receptionist for clinics with RAG-based patient triage.',
-    tag: 'Hackathon',
-    icon: Trophy
-  },
-  {
-    title: 'RippleNet AI (flood-relief platform)',
-    description: 'Worked on RippleNet AI, a flood-relief triage platform built with Next.js and Prisma, designed around a multi-agent workflow.',
-    tag: 'Hackathon',
-    icon: HandHeart
-  },
-  {
-    period: '2026-27 season',
-    title: 'Huawei ICT Competition',
-    description: 'Registered on the Huawei Talent portal for the Network Track and planning to apply for the 2026-27 edition.',
-    tag: 'Competition',
-    icon: Network
-  },
-  {
-    title: 'Full-stack projects',
-    description: 'Built production-style apps with React, TypeScript, FastAPI, and SQL Server, including SiteFlowAI (deployed to Azure App Service via Docker) and an interactive anime-inspired portfolio built with React, Vite, and GSAP.',
-    tag: 'Project',
-    icon: Layers
-  },
-  {
-    period: 'Upcoming',
-    title: "Master's abroad in AI/ML",
-    description: 'Aiming for a fully funded Master\'s in AI/ML research abroad.',
+    period: 'Long-term Goal',
+    title: 'Graduate Research in AI/ML',
+    description: 'Working toward research experience and a fully funded graduate opportunity abroad, with a focus on building a strong academic foundation and contributing to meaningful research.',
     tag: 'Goal',
     icon: Target
   }
@@ -100,7 +104,6 @@ export function Story() {
       style={{ backgroundColor: 'var(--bg-primary)' }}
     >
       <div className="max-w-5xl mx-auto">
-        {/* Section Heading */}
         <motion.div
           className="text-center mb-20"
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
@@ -123,11 +126,32 @@ export function Story() {
             className="mt-4 max-w-xl mx-auto text-base"
             style={{ color: 'var(--text-secondary)' }}
           >
-            From the classroom to building software and exploring AI.
+            From the classroom to building software, competing on national stages, and exploring AI research.
           </p>
+          <div className="mt-8 flex justify-center">
+            <div
+              className="rounded-2xl px-6 py-4 text-center"
+              style={{
+                backgroundColor: 'var(--bg-glass)',
+                border: '1px solid var(--border-subtle)'
+              }}
+            >
+              <span
+                className="block font-display text-3xl font-bold"
+                style={{ color: 'var(--accent-primary)' }}
+              >
+                15
+              </span>
+              <span
+                className="font-mono text-xs uppercase tracking-widest"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Projects Showcased
+              </span>
+            </div>
+          </div>
         </motion.div>
 
-        {/* Timeline */}
         <div className="relative">
           <div
             aria-hidden="true"
@@ -150,7 +174,7 @@ export function Story() {
                 >
                   <div
                     aria-hidden="true"
-                    className="absolute left-0 top-6 flex h-10 w-10 -translate-x-0 items-center justify-center rounded-full md:left-1/2 md:-translate-x-1/2"
+                    className="absolute left-0 top-6 flex h-10 w-10 items-center justify-center rounded-full md:left-1/2 md:-translate-x-1/2"
                     style={{
                       backgroundColor: 'var(--accent-primary)',
                       color: '#ffffff',
@@ -176,9 +200,7 @@ export function Story() {
                           >
                             {milestone.period}
                           </span>
-                        ) : (
-                          <span />
-                        )}
+                        ) : <span />}
                         <span
                           className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full"
                           style={{
