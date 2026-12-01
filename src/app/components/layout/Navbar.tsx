@@ -22,7 +22,7 @@ const navLinks = [
   { name: 'About', href: '#about', icon: User },
   { name: 'Skills', href: '#skills', icon: Code2 },
   { name: 'Projects', href: '#projects', icon: FolderKanban },
-  { name: 'Experience', href: '#experience', icon: Code2 },
+  { name: 'Education', href: '#experience', icon: GraduationCap },
   { name: 'Story', href: '#story', icon: BookOpen },
   { name: 'Contact', href: '#contact', icon: Mail }
 ];
