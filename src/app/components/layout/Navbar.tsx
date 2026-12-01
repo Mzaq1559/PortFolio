@@ -6,6 +6,7 @@ import {
   Home,
   User,
   Code2,
+  GraduationCap,
   FolderKanban,
   Mail,
   Github,
