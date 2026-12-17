@@ -244,31 +244,32 @@ export function HeroSwarmIntro() {
     }
 
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = hero.clientWidth;
-    const height = hero.clientHeight;
-    for (const canvas of [maskCanvas, cursorCanvas]) {
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      canvas.style.width = '100%';
-      canvas.style.height = '100%';
-    }
-    maskCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    cursorCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    drawBackdrop(maskCtx, width, height);
+    let width = hero.clientWidth;
+    let height = hero.clientHeight;
+    const resizeCanvases = () => {
+      width = hero.clientWidth;
+      height = hero.clientHeight;
+      for (const canvas of [maskCanvas, cursorCanvas]) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+      }
+      maskCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      cursorCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      drawBackdrop(maskCtx, width, height);
+    };
+    resizeCanvases();
 
     const mobile = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
-    const targets = collectTargets(hero, mobile);
-    let workerIndex = 0;
-    const workers = targets.flatMap((target) =>
-      Array.from({ length: target.count }, () => makeWorker(target, heroRect, workerIndex++)),
-    );
-
+    let workers: Worker[] = [];
     let animationFrame = 0;
+    let startTimer: number | undefined;
     let removed = false;
     let fading = false;
     const ripples: Ripple[] = [];
     let startedAt = 0;
-    const finishAt = workers.reduce((latest, worker) => Math.max(latest, worker.startAt + worker.duration), 0);
+    let finishAt = 0;
 
     const remember = () => {
       try {
@@ -282,6 +283,7 @@ export function HeroSwarmIntro() {
       if (removed) return;
       removed = true;
       cancelAnimationFrame(animationFrame);
+      window.clearTimeout(startTimer);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('resize', onResize);
       if (rememberVisit) remember();
@@ -385,12 +387,23 @@ export function HeroSwarmIntro() {
       animationFrame = requestAnimationFrame(frame);
     };
 
-    // If the hero layout changes while the animation is being prepared, reveal the real page.
+    // Let the original Motion entrance settle behind the mask, then measure the real final DOM.
+    // This keeps the cursor paths aligned with the actual heading, copy, buttons, and Bento panel.
     void document.fonts.ready.then(() => {
-      if (!removed) {
+      if (removed) return;
+      startTimer = window.setTimeout(() => {
+        if (removed) return;
+        resizeCanvases();
+        const settledHeroRect = hero.getBoundingClientRect();
+        const targets = collectTargets(hero, mobile);
+        let workerIndex = 0;
+        workers = targets.flatMap((target) =>
+          Array.from({ length: target.count }, () => makeWorker(target, settledHeroRect, workerIndex++)),
+        );
+        finishAt = workers.reduce((latest, worker) => Math.max(latest, worker.startAt + worker.duration), 0);
         startedAt = performance.now();
         animationFrame = requestAnimationFrame(frame);
-      }
+      }, 650);
     });
 
     return () => remove(false);
