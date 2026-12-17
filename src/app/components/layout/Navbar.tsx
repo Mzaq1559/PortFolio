@@ -5,7 +5,6 @@ import {
   X,
   Home,
   User,
-  Code2,
   GraduationCap,
   FolderKanban,
   Mail,
@@ -21,7 +20,6 @@ import avatarImg from '../../../avatar.webp';
 const navLinks = [
   { name: 'Home', href: '#hero', icon: Home },
   { name: 'About', href: '#about', icon: User },
-  { name: 'Skills', href: '#skills', icon: Code2 },
   { name: 'Projects', href: '#projects', icon: FolderKanban },
   { name: 'Education', href: '#experience', icon: GraduationCap },
   { name: 'Story', href: '#story', icon: BookOpen },
