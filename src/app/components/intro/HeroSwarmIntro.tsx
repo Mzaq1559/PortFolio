@@ -211,7 +211,7 @@ export function HeroSwarmIntro() {
     if (heroRect.width < 1 || heroRect.height < 1) return;
 
     const root = document.createElement('div');
-    root.setAttribute('aria-hidden', 'true');
+    root.setAttribute('role', 'presentation');
     root.style.cssText = 'position:absolute;inset:0;z-index:40;overflow:hidden;pointer-events:none;';
 
     const maskCanvas = document.createElement('canvas');
@@ -258,19 +258,16 @@ export function HeroSwarmIntro() {
 
     const mobile = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
     const targets = collectTargets(hero, mobile);
+    let workerIndex = 0;
     const workers = targets.flatMap((target) =>
-      Array.from({ length: target.count }, (_, index) => makeWorker(target, heroRect, index + workersSeed++)),
+      Array.from({ length: target.count }, () => makeWorker(target, heroRect, workerIndex++)),
     );
-    const workersSeed = 0;
-    // The declaration above is intentionally replaced below; keeping the worker count explicit
-    // makes the desktop/mobile budget easy to audit.
-    void workersSeed;
 
     let animationFrame = 0;
     let removed = false;
     let fading = false;
     const ripples: Ripple[] = [];
-    const startedAt = performance.now();
+    let startedAt = 0;
     const finishAt = workers.reduce((latest, worker) => Math.max(latest, worker.startAt + worker.duration), 0);
 
     const remember = () => {
@@ -390,7 +387,10 @@ export function HeroSwarmIntro() {
 
     // If the hero layout changes while the animation is being prepared, reveal the real page.
     void document.fonts.ready.then(() => {
-      if (!removed) animationFrame = requestAnimationFrame(frame);
+      if (!removed) {
+        startedAt = performance.now();
+        animationFrame = requestAnimationFrame(frame);
+      }
     });
 
     return () => remove(false);
