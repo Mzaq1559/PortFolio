@@ -261,6 +261,12 @@ export function HeroSwarmIntro() {
     };
     resizeCanvases();
 
+    // The portfolio has its own single-dot pointer; hide it temporarily so the swarm is the only cursor layer.
+    const siteCursor = document.querySelector<HTMLElement>('.custom-cursor');
+    const previousCursorOpacity = siteCursor?.style.opacity ?? '';
+    const previousCursorPriority = siteCursor?.style.getPropertyPriority('opacity') ?? '';
+    siteCursor?.style.setProperty('opacity', '0', 'important');
+
     const mobile = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
     let workers: Worker[] = [];
     let animationFrame = 0;
@@ -287,6 +293,13 @@ export function HeroSwarmIntro() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('resize', onResize);
       if (rememberVisit) remember();
+      if (siteCursor) {
+        if (previousCursorOpacity) {
+          siteCursor.style.setProperty('opacity', previousCursorOpacity, previousCursorPriority);
+        } else {
+          siteCursor.style.removeProperty('opacity');
+        }
+      }
       root.remove();
     };
 
