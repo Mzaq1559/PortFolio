@@ -416,7 +416,7 @@ export function HeroSwarmIntro() {
         finishAt = workers.reduce((latest, worker) => Math.max(latest, worker.startAt + worker.duration), 0);
         startedAt = performance.now();
         animationFrame = requestAnimationFrame(frame);
-      }, 650);
+      }, 1150);
     });
 
     return () => remove(false);
