@@ -5,7 +5,6 @@ import { ScrollToTop } from './components/layout/ScrollToTop';
 import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
-import { Skills } from './components/sections/Skills';
 import { Projects } from './components/sections/Projects';
 import { Experience } from './components/sections/Experience';
 import { Story } from './components/sections/Story';
@@ -23,7 +22,6 @@ export default function App() {
         <main className="flex-1 min-w-0">
           <Hero />
           <About />
-          <Skills />
           <Projects />
           <Experience />
           <Story />
