@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 
 type Point = { x: number; y: number };
-type Target = { element: Element; count: number; weight: number };
+type Target = { element: Element; count: number };
 type Worker = {
   startAt: number;
   duration: number;
@@ -128,7 +128,7 @@ function collectTargets(hero: HTMLElement, mobile: boolean): Target[] {
 
   return definitions
     .filter((entry): entry is [Element, number] => Boolean(entry[0]))
-    .map(([element, count]) => ({ element, count, weight: count }))
+    .map(([element, count]) => ({ element, count }))
     .filter(({ element }) => {
       const rect = element.getBoundingClientRect();
       return rect.width > 2 && rect.height > 2;
